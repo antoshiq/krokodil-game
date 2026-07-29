@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Крокодил — Вход</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="index-container">
+    <div class="index-card">
+      <h1 class="game-title">🐊 Крокодил</h1>
+      <p class="game-subtitle">Настольная игра для компании друзей</p>
+
+      <div class="form-group">
+        <label for="name-input">Ваше имя</label>
+        <input type="text" id="name-input" maxlength="20" placeholder="Введите имя...">
+      </div>
+
+      <button class="btn btn-primary btn-full" id="create-btn">Создать игру</button>
+
+      <div class="divider"><span>или</span></div>
+
+      <div class="form-group">
+        <label for="code-input">Код комнаты</label>
+        <input type="text" id="code-input" maxlength="4" placeholder="ABCD" class="code-input">
+      </div>
+
+      <button class="btn btn-secondary btn-full" id="join-btn">Подключиться</button>
+
+      <div id="index-error" class="error-message" style="display:none"></div>
+    </div>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('name-input');
+    const codeInput = document.getElementById('code-input');
+    const createBtn = document.getElementById('create-btn');
+    const joinBtn = document.getElementById('join-btn');
+    const errorDiv = document.getElementById('index-error');
+
+    function showError(msg) {
+      errorDiv.textContent = msg;
+      errorDiv.style.display = 'block';
+    }
+
+    function hideError() {
+      errorDiv.style.display = 'none';
+    }
+
+    nameInput.addEventListener('input', hideError);
+    codeInput.addEventListener('input', hideError);
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') createBtn.click();
+    });
+
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') joinBtn.click();
+    });
+
+    createBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        showError('Введите имя');
+        nameInput.focus();
+        return;
+      }
+      window.location.href = 'game.html?name=' + encodeURIComponent(name);
+    });
+
+    joinBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim();
+      const code = codeInput.value.trim().toUpperCase();
+
+      if (!name) {
+        showError('Введите имя');
+        nameInput.focus();
+        return;
+      }
+      if (!code || code.length !== 4) {
+        showError('Введите 4-значный код комнаты');
+        codeInput.focus();
+        return;
+      }
+
+      window.location.href = 'game.html?name=' + encodeURIComponent(name) + '&room=' + encodeURIComponent(code);
+    });
+
+    codeInput.addEventListener('input', function() {
+      this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    });
+  </script>
+</body>
+</html>

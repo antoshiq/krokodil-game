@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Крокодил — Игра</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading-screen">
+    <h2>Подключение...</h2>
+  </div>
+
+  <div id="lobby-screen" style="display:none">
+    <div class="lobby-card">
+      <h1>🐊 Крокодил</h1>
+      <div class="room-code-display">
+        <span class="room-code-label">Код комнаты:</span>
+        <span class="room-code-value" id="lobby-code">----</span>
+      </div>
+      <p class="room-code-hint">Поделитесь этим кодом с друзьями</p>
+
+      <h3>Игроки (<span id="player-count">0</span>)</h3>
+      <ul id="lobby-players"></ul>
+
+      <button class="btn btn-primary btn-full" id="start-game-btn" style="display:none">Начать игру</button>
+      <button class="btn btn-danger btn-full" id="end-game-btn" style="display:none">Закончить игру</button>
+    </div>
+  </div>
+
+  <div id="game-screen" style="display:none">
+    <div id="top-bar">
+      <div class="top-left">
+        <span class="room-badge" id="game-room-code">ABCD</span>
+      </div>
+      <div id="timer-display">60</div>
+      <div class="top-right">
+        <button class="btn btn-small btn-danger" id="quit-btn">Выйти</button>
+      </div>
+    </div>
+
+    <div id="game-layout">
+      <div id="canvas-area">
+        <canvas id="draw-canvas" width="700" height="500"></canvas>
+        <div id="canvas-overlay" style="display:none">
+          <p>Ожидание рисующего...</p>
+        </div>
+      </div>
+
+      <div id="side-panel">
+        <div id="tools-panel">
+          <div class="tool-section">
+            <div class="tool-label">Цвет</div>
+            <div id="color-palette" class="color-palette">
+              <button class="color-btn" data-color="#000000" style="background:#000000"></button>
+              <button class="color-btn" data-color="#e74c3c" style="background:#e74c3c"></button>
+              <button class="color-btn" data-color="#3498db" style="background:#3498db"></button>
+              <button class="color-btn" data-color="#2ecc71" style="background:#2ecc71"></button>
+              <button class="color-btn" data-color="#f1c40f" style="background:#f1c40f"></button>
+              <button class="color-btn" data-color="#e67e22" style="background:#e67e22"></button>
+              <button class="color-btn" data-color="#9b59b6" style="background:#9b59b6"></button>
+              <button class="color-btn" data-color="#8b4513" style="background:#8b4513"></button>
+            </div>
+          </div>
+
+          <div class="tool-section">
+            <div class="tool-label">Толщина</div>
+            <div id="size-options" class="size-options">
+              <button class="size-btn" data-size="2">Тонкая</button>
+              <button class="size-btn active" data-size="5">Средняя</button>
+              <button class="size-btn" data-size="10">Толстая</button>
+            </div>
+          </div>
+
+          <div class="tool-section tool-actions">
+            <button class="btn btn-small btn-tool" id="eraser-btn">Ластик</button>
+            <button class="btn btn-small btn-tool" id="clear-canvas-btn">Очистить</button>
+          </div>
+        </div>
+
+        <div id="word-panel">
+          <div id="word-choosing" style="display:none">
+            <p class="word-label">Вы рисуете!</p>
+            <div id="word-display" class="word-display"></div>
+            <div class="word-actions">
+              <button class="btn btn-small btn-primary" id="accept-word-btn">Принять</button>
+              <button class="btn btn-small btn-secondary" id="random-word-btn">Рандом</button>
+            </div>
+            <div class="word-custom">
+              <input type="text" id="custom-word-input" maxlength="20" placeholder="Своё слово...">
+              <button class="btn btn-small btn-primary" id="custom-word-btn">Готово</button>
+            </div>
+          </div>
+          <div id="word-waiting" style="display:none">
+            <p class="word-label">Вы угадываете!</p>
+            <p class="word-hint">Рисующий загадывает слово...</p>
+          </div>
+        </div>
+
+        <div id="guess-panel" style="display:none">
+          <div class="guess-row">
+            <input type="text" id="guess-input" placeholder="Введите слово..." autocomplete="off">
+            <button class="btn btn-primary" id="guess-btn">Отпр.</button>
+          </div>
+        </div>
+
+        <div id="score-panel">
+          <div class="tool-label">Счёт</div>
+          <div id="score-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="result-screen" style="display:none">
+    <div class="result-card">
+      <h1>🏆 Игра завершена!</h1>
+      <div id="result-list"></div>
+      <button class="btn btn-primary btn-full" id="back-to-lobby-btn">Вернуться в лобби</button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
